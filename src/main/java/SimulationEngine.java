@@ -145,4 +145,10 @@ public final class SimulationEngine {
                 new ArrayList<>(statistics.getSourceStatistics()), buffer.getSlotsSnapshot(),
                 buffer.getPointer(), buffer.getSize(), servers, maxOrders);
     }
+
+    public void runAutomatic() {
+        while (!isFinished()) {
+            step();
+        }
+    }
 }

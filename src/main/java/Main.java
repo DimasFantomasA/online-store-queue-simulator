@@ -17,6 +17,30 @@ public final class Main {
     }
 
     private static void run(Scanner scanner, String[] args) {
+        System.out.println("========================================");
+        System.out.println("    СИМУЛЯТОР ОБРАБОТКИ ЗАКАЗОВ");
+        System.out.println("========================================");
+        System.out.println("1 — Пошаговый режим");
+        System.out.println("2 — Автоматический режим");
+
+        String mode;
+
+        while (true) {
+            System.out.print("Выберите режим [1]: ");
+            mode = scanner.nextLine().trim();
+
+            if (mode.isEmpty()) {
+                mode = "1";
+            }
+
+            if (mode.equals("1") || mode.equals("2")) {
+                break;
+            }
+
+            System.out.println("Ошибка: введите 1 или 2.");
+        }
+
+        boolean automaticMode = mode.equals("2");
         boolean interactive = args.length == 0;
         if (args.length > 4) {
             throw new IllegalArgumentException("Ожидаются: заказы, приборы, ячейки, seed.");
@@ -61,6 +85,17 @@ public final class Main {
         SimulationEngine engine = new SimulationEngine(
                 maxOrders, sources, servers, new CircularBuffer(bufferCapacity));
         StepPresenter presenter = new StepPresenter();
+
+        if (automaticMode) {
+            engine.runAutomatic();
+
+            System.out.println("Seed прогона: " + seed);
+
+            ResultsPresenter resultsPresenter = new ResultsPresenter();
+            resultsPresenter.showResults(engine.getSnapshot());
+
+            return;
+        }
 
         System.out.println("Seed прогона: " + seed);
         presenter.showState(engine.getSnapshot());
